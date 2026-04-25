@@ -1,0 +1,23 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/Kernel.php'
+
+  App\Repository\ProductLookupInterface: '@App\Repository\ProductRepository'
+  App\Repository\ProductReadRepositoryInterface: '@App\Repository\ProductRepository'
+  App\Service\Import\XlsxParserInterface: '@App\Service\Import\XlsxParser'
+  App\Service\Import\ProductImportServiceInterface: '@App\Service\Import\ProductImportService'
+  App\Service\Import\Image\ImageDownloadClientInterface: '@App\Service\Import\Image\HttpImageDownloadClient'
+  App\Service\Import\Image\ImageStorageInterface: '@App\Service\Import\Image\LocalImageStorage'
+  App\Service\Import\Image\LocalImageStorage:
+    arguments:
+      $baseDir: '%kernel.project_dir%/public/uploads/products'
+
+  App\EventSubscriber\CorsSubscriber:
+    arguments:
+      $allowedOrigins: '%env(string:CORS_ALLOW_ORIGIN)%'

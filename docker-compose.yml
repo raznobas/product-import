@@ -1,0 +1,59 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: sherpa_test_db
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  php:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: sherpa_test_php
+    working_dir: /app/backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: 1
+      DATABASE_URL: postgresql://app:app@db:5432/app?serverVersion=16&charset=utf8
+      CORS_ALLOW_ORIGIN: http://localhost:5173
+      DEFAULT_URI: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-lc", "PHP_CLI_SERVER_WORKERS=4 php -S 0.0.0.0:8080 -t public public/router.php"]
+
+  frontend:
+    image: mcr.microsoft.com/playwright:v1.59.1-noble
+    container_name: sherpa_test_frontend
+    working_dir: /app/frontend
+    ports:
+      - "5173:5173"
+      - "5174:5174"
+    volumes:
+      - ./:/app
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      VITE_API_BASE_URL: http://localhost:8080/api
+      VITE_ASSET_BASE_URL: http://localhost:8080
+    depends_on:
+      - php
+    command: ["sh", "-lc", "node -v && tail -f /dev/null"]
+
+volumes:
+  db_data:

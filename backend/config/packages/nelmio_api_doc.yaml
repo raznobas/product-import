@@ -1,0 +1,9 @@
+nelmio_api_doc:
+  documentation:
+    info:
+      title: Product Import Catalog API
+      description: API for XLSX import and product catalog read pages.
+      version: 1.0.0
+  areas:
+    path_patterns:
+      - ^/api(?!/doc$)

@@ -1,0 +1,110 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f3f6fc 0%, #f7f8fb 60%, #eef2f7 100%);
+  color: #16212f;
+}
+
+.app-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.topbar {
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 18%);
+  padding: 0 6px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topnav a.is-active {
+  background: rgb(255 255 255 / 18%);
+  border-radius: 999px;
+}
+
+.page-container {
+  background: rgb(255 255 255 / 82%);
+  border: 1px solid rgb(148 163 184 / 20%);
+  padding: 18px;
+  border-radius: 16px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 24px rgb(2 8 23 / 6%);
+}
+
+.ui-state {
+  padding: 10px;
+  background: #edf2ff;
+  border-radius: 6px;
+}
+
+.ui-state-error {
+  background: #ffe8e8;
+  color: #9a1e1e;
+}
+
+.import-help {
+  margin-top: 0;
+  color: #555;
+}
+
+.import-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.file-label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.import-summary {
+  margin-top: 16px;
+}
+
+.issues-list {
+  padding-left: 18px;
+}
+
+.issue-severity {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    min-height: 112px;
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+
+  .topnav {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}

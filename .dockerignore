@@ -1,0 +1,31 @@
+# VCS and local metadata
+.git
+.gitignore
+.idea
+.vscode
+.codex
+.planning
+
+# Dependencies and caches
+**/node_modules
+**/vendor
+**/.cache
+**/.phpunit.cache
+
+# Build/test artifacts
+**/dist
+**/build
+**/coverage
+**/tmp
+**/temp
+
+# Logs and OS files
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local docs and sample assets not needed for image build
+*.xlsx
+*.docx
